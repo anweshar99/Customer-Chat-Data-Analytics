@@ -1,0 +1,64 @@
+Microsoft Windows [Version 10.0.22631.6060]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\anwes>cd C:\Program Files\MySQL\MySQL Server 8.0\bin
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql -u root -p
+Enter password: *********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 11
+Server version: 8.0.43 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> SET GLOBAL local_infile=1;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> \q
+Bye
+
+C:\Program Files\MySQL\MySQL Server 8.0\bin>mysql --local-infile=1 -u root -p
+Enter password: *********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 12
+Server version: 8.0.43 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| chat_team          |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+7 rows in set (0.00 sec)
+
+mysql> use chat_team;
+Database changed
+mysql> LOAD DATA LOCAL INFILE "C:\\Users\\anwes\\Downloads\\Chat_Team_CaseStudy FINAL cleaned.csv"
+    -> INTO TABLE customer_chat
+    -> FIELDS TERMINATED BY ','
+    -> ENCLOSED BY '"'
+    -> LINES TERMINATED BY '\r\n' IGNORE 1 ROWS;
+Query OK, 31946 rows affected, 27144 warnings (1.67 sec)
+Records: 31946  Deleted: 0  Skipped: 0  Warnings: 27144
+
+mysql>
